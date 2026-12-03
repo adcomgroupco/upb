@@ -1,0 +1,60 @@
+medio,nucleo,programa,flow_nov,gasto_nov,remanente,flow_dic,dic_total,gasto_dic,dic_saldo,diario_actual,diario_sugerido,campanas
+Google,Institucional,Campaña General Institucional,405776,182308,223468,304332,527800,14873,512927,13341,17687,1. Campaña General UPB Virtual
+Google,Proyectos,Maestría Gestión De La Info Y El Conocimiento,405776,169068,236708,304332,541040,0,541040,13063,18657,1.11 Maestría en Gestión de la Información y el Conocimiento
+Google,Proyectos,Especialización En Gerencia De Proyectos,405776,226089,179687,304332,484019,17353,466666,13052,16092,1.12 Especialización en Gerencia de proyectos
+Google,Adminsitración,Especialización En Gerencia,405776,175397,230379,304332,534711,0,534711,13061,18438,1.13 Especialización en Gerencia
+Google,Adminsitración,Maestría En Administración (Mba),405776,192477,213299,304332,517631,13279,504352,13156,17391,1.14  MBA en Administración
+Google,Adminsitración,Especialización En Finanzas,405776,229109,176668,304332,481000,15344,465656,12961,16057,1.15 Especialización en Finanzas
+Google,Comunicación,Especialización En Comunicación Y Periodismo Digital,405776,229937,175840,304332,480172,13533,466639,13079,16091,1.151 Especialización Comunicación y Periodismo Digital
+Google,Comunicación,Especialización En Gestión Estratégica De Comunicación,405776,220150,185626,304332,489959,14475,475484,13018,16396,1.16 Especialización en Gestión Estratégica de la Comunicación
+Google,Comunicación,Maestría Comunicación Digital,405776,204009,201767,304332,506099,6995,499104,13019,17210,1.17 Maestría Comunicación Digital
+Google,Diseño,Maestría Diseño,405776,224408,181368,304332,485700,16890,468811,13168,16166,1.18 Maestría Diseño
+Google,Marketing,Maestría Marketing Digital,405776,238061,167715,304332,472047,49041,423006,49000,14586,1.19 Maestría Marketing digital
+Google,Educación,Maestría Ciencia Nautrales Y Matemáticas,405776,215032,190744,304332,495076,13320,481756,13435,16612,1.21 Maestría en Ciencias Naturales y Matemática
+Google,Educación,Maestría Educación,405776,227510,178266,304332,482599,28511,454088,13116,15658,1.22 Maestría en Educación
+Google,Educación,Maestría En Innovación Educativa,405776,204473,201303,304332,505636,18546,487090,13016,16796,1.23 Maestría en Innovación Educativa
+Google,Filosofía y Literatura,Maestría Literatura,405776,227572,178204,304332,482536,14234,468302,13264,16148,1.24 Maestría en Literatura
+Google,Filosofía y Literatura,Maestría Filosofía,405776,213567,192209,304332,496541,13164,483377,12832,16668,1.25 Maestría Filosofía
+Google,Ambiental,Especialización En Preservación Y Conservación Recursos Naturales,405776,222492,183284,304332,487616,12915,474701,12935,16369,1.26 Especialización en Preservación y Conservación de los Recursos Naturales 2025
+Google,Ambiental,Especialización En Gestión De La Sostenibilidad,405776,230518,175258,304332,479590,10827,468764,12856,16164,1.27. Especialización en Gestión de Sostenibilidad
+Google,Ambiental,Maestría Sostenibilidad,405776,224327,181449,304332,485781,14062,471720,13126,16266,1.28 Maestría en Sostenibilidad
+Google,Ambiental,Maestría Energías Renovables Para La Transición Energética,405776,228406,177370,304332,481702,18843,462859,13026,15961,1.29 Maestría energías renovables para la transición energética
+Google,Informática,Especialización En Gerencia Tecnologías De Información,405776,168839,236937,304332,541270,14689,526581,13338,18158,1.30 Especialización en Gerencia de Tecnologías de Información
+Google,Informática,Especialización En Seguridad Informática,405776,232625,173151,304332,477483,5546,471937,12803,16274,1.31. Especialización en Seguridad Infomática
+Google,Informática,Maestría Ciencia De Datos,405776,230630,175146,304332,479478,13530,465948,12849,16067,1.32 Maestría Ciencia de Datos
+Google,Desarrollo Social,Maestría Innovación Social Y Territorio,405776,223399,182377,304332,486709,13391,473318,13064,16321,1.33 Maestría Innovación Social y Territorio
+Google,Desarrollo Social,"Especialización En Gobierno, Territorial Y Desarrollo",405776,223017,182759,304332,487092,13819,473273,13108,16320,1.34 Especialización en Gobierno Territorio y Desarrollo
+Google,Derecho,Especialización En Derecho Procesal,405776,215928,189848,304332,494180,21324,472856,13538,16305,1.35  Especializacion en Derecho Procesal
+Google,Derecho,Especialización En Legislación Tributaria,405776,231851,173926,304332,478258,2297,475961,12927,16412,1.36 Especializacion en Legislación Tributaria
+Google,Derecho,"Especialización En Derecho De Familia, Infancia Y Adolescencia",405776,226116,179660,304332,483992,912,483080,13409,16658,"1.37 Especializacion en Derecho de Familia, Infancia y Adolecencia 2025"
+Google,Derecho,Maestría En Derecho,811552,485649,325903,608664,934568,14572,919996,24747,31724,1.48 Maestría en Derecho
+Google,Gestión Humana,Especialización En Gestión Humana,405776,224661,181115,304332,485447,15572,469875,13034,16203,1.38 Especialización en Gestión Humana
+Google,Gestión Humana,Maestría En Gestión Humana Para Organizaciones Saludables,405776,213379,192397,304332,496729,16758,479972,13482,16551,1.39 Maestria en Gestión Humana para organizaciones saludables
+Google,Salud,Especialización En Educación Para Profesionales De La Salud,811552,461012,350541,608664,959205,29113,930092,25240,32072,1.47 Especialización en Educación para Profesionales de la Salud
+Google,Pregrados Educación,Licenciatura En Tecnología Educativa,405776,173258,232518,304332,536850,0,536850,12922,18512,1.44 Licenciatura en Tecnología Educativa
+Google,Pregrados Educación,Licenciatura En Literatura Y Lengua Castellana,405776,215929,189847,304332,494179,14299,479880,13108,16548,1.45 Licenciatura en Literatura y Lengua Castellana
+Google,Pregrados Educación,Licenciatura En Lenguas Extrangeras,811552,493260,318293,608664,926957,12084,914873,23237,31547,1.46 Licenciatura en Lenguas Extranjeras
+Google,Pregrado,Ingeniería De Software,405776,222777,182999,304332,487331,15323,472008,13066,16276,1.40 Pregrado en Ingenieria de Software
+Google,Pregrado,Administración De Empresas,405776,218528,187249,304332,491581,15474,476107,13482,16417,1.42 Pregrado en Administración de Empresas
+Google,Pregrados Diseño,Publicidad Y Marketing Digital,405776,195613,210163,304332,514495,0,514495,13662,17741,1.43 Pregrado Publicidad y Marketing digital
+Google,Pregrados Diseño,Tecnología En Animación Digital,405776,207371,198405,304332,502737,13004,489733,12943,16887,1.41 Tecnologia en Animación
+Meta,Proyectos,Postgrados En Proyectos,347808,288013,59795,260856,320651,23380,297271,8905,10251,1.1. PosgradosProyectos_Carrusel_Meta_UPB Virtual
+Meta,Adminsitración,Postgrados En Administración Y Gerencia,347808,88010,259798,260856,520654,37799,482855,13377,16650,1.2. Administración&Gerencia_nucleo-administracion-Carrusel_Meta_UPB Virtual
+Meta,Comunicación,Postgrados En Comunicación,347808,290996,56812,260856,317668,22895,294773,8964,10165,1.3. Comunicación_Carrusel_Meta_UPB Virtual
+Meta,Educación,Postgrados En Educación,347808,279296,68512,260856,329368,23207,306161,9470,10557,1.4. Educación_Carrusel_Meta_UPB Virtual
+Meta,Filosofía y Literatura,Postgrados En Filosofía Y Literatura,347808,85378,262430,260856,523286,35201,488085,13366,16831,1.6 Filosofía&Literatura_Carrusel_Meta_UPB Virtual
+Meta,Informática,Postgrados En Sistemas E Informática,347808,90948,256860,260856,517716,35573,482143,13374,16626,1.7 SistemasInformática_Carrusel_Meta_UPB Virtual
+Meta,Desarrollo Social,Postgrados En Desarrollo Social Y Territorio,347808,84687,263121,260856,523977,31906,492071,13377,16968,1.8 DesarrolloSocial&Territorio_Carrusel_Meta_UPB Virtual
+Meta,Derecho,Postgrados En Derecho,347808,281514,66294,260856,327150,23673,303477,9206,10465,1.9 Derecho_Carrusel_Meta_UPB Virtual
+Meta,Gestión Humana,Postgrados En Gestión Humana,347808,102289,245519,260856,506375,34106,472269,13377,16285,1.9.1 GestiónHumana_Carrusel_Meta_UPB Virtual
+Meta,Pregrados Educación,Pregrados En Educación,521712,117370,404342,391284,795626,52301,743325,19982,25632,2.1 Pregrado_Educación_Carrusel_Meta_UPB Virtual
+Meta,Pregrados Diseño,Pregrados En Diseño,521712,127008,394704,391284,785988,50774,735214,20055,25352,2.2 Pregrado_Diseño_Carrusel_Meta_UPB Virtual | 2.2 Cursos Excel_Meta_UPB OPEN
+Meta,Pregrado,Ingeniería De Software,173904,158172,15732,130428,146160,12931,133229,5060,4594,1.9.3 IngenieríaSoftware_Post_Meta_UPB Virtual
+Meta,Pregrado,Administración De Empresas,173904,153153,20751,130428,151179,15738,135441,5520,4670,1.9.5 AdministraciónEmpresas_Post_Meta_UPB Virtual
+Meta,Salud,Especialización En Educación Para Profesionales De La Salud,347808,246421,101387,260856,362243,28078,334165,10571,11523,2.3 Especializacion Educacion para profesionales de la salud_Carrusel_Meta_UPB Virtual
+Meta,Ambiental,Especialización En Preservación Y Conservación Recursos Naturales,173904,58165,115739,130428,246167,17625,228542,6689,7881,1.5. IngenieríaAmbiental_Carrusel_Meta_UPB Virtual
+Meta,Ambiental,Especialización En Gestión De La Sostenibilidad,173904,62539,111365,130428,241793,18666,223127,6640,7694,1.9.6 Especializacion en gestion de la sostenibilidad_Meta_UPB Virtual | 1.9.6 PublicidadMarketingDigital_Post_Meta_UPB Virtual
+Meta,Ambiental,Maestría Sostenibilidad,173904,58632,115272,130428,245700,19493,226207,6689,7800,1.9.7 Maestria de la sostenibilidad_Meta_UPB Virtual
+Meta,Ambiental,Maestría Energías Renovables Para La Transición Energética,173904,74250,99654,130428,230082,17699,212383,6663,7324,1.9.8 Maestria energias renovables para la transicion energetica_Meta_UPB Virtual
+Meta,Diseño,Maestría Diseño,405776,151306,254470,304332,558802,39674,519128,15607,17901,1.9.9 Diseño_Carrusel_Meta_UPB Virtual
+Meta,Marketing,Maestría Marketing Digital,405776,404865,911,304332,305243,110401,194842,40500,6719,1.9.10 MarketingDigital_Carrusel_Meta_UPB Virtual - Nivelación 24-11 | 1.9.10 MarketingDigital_Carrusel_Meta_UPB Virtual
