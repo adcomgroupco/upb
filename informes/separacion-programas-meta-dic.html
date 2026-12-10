@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Programas que el flow de diciembre pidió separar en Meta: anuncios y resultados antes y después.">
+<title>UPB · Programas separados en Meta · ADCOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Plantilla ADCOM para documentos de cliente (igual que los de Corpas): cabecera negra redondeada, acento amarillo, fondo blanco. Solo claro. */
+:root {
+  --bg:#FFFFFF; --ink:#141414; --muted:#63635E; --line:#E6E6E1; --panel:#F7F7F5;
+  --accent:#FFC000; --accent-soft:#FFF5D1; --head:#141414; --head-ink:#FFFFFF; --link:#1A0DAB; --img:#EDEBE4; --fb:#1877F2;
+  --f:"Poppins","Segoe UI",Helvetica,Arial,sans-serif; color-scheme:light;
+}
+* { box-sizing:border-box; }
+html,body { background:var(--bg); margin:0; }
+body { color:var(--ink); font-family:var(--f); font-size:15px; line-height:1.6; }
+.wrap { max-width:1080px; margin:0 auto; padding-inline:16px; padding-block:20px 64px; display:grid; gap:44px; }
+h1,h2,h3 { margin:0; line-height:1.2; text-wrap:balance; }
+p,ul,dl { margin:0; }
+a { color:var(--link); overflow-wrap:anywhere; }
+code { font-size:12px; background:var(--panel); border-radius:6px; padding:1px 6px; overflow-wrap:anywhere; }
+.lbl { font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.top { background:var(--head); color:var(--head-ink); border-radius:20px; padding:clamp(24px,4vw,44px); display:grid; gap:14px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.16em; font-size:13px; }
+.brand i { width:12px; height:12px; border-radius:3px; background:var(--accent); }
+.top h1 { font-size:clamp(28px,4.6vw,42px); font-weight:700; }
+.top h1 span { color:var(--accent); }
+.top p { max-width:64ch; color:#D6D6D2; font-size:16px; }
+.back { color:#D6D6D2; font-size:13px; text-decoration:none; justify-self:start; }
+.back:hover { color:var(--accent); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.stat { border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; gap:2px; }
+.stat b { font-size:30px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.stat b::after { content:""; display:block; width:32px; height:4px; border-radius:2px; background:var(--accent); margin-top:8px; }
+.stat span { font-size:13px; color:var(--muted); }
+.sec { display:grid; gap:16px; }
+.sec-head { display:grid; gap:4px; padding-bottom:12px; border-bottom:3px solid var(--accent); }
+.sec-head h2 { font-size:clamp(21px,3vw,26px); }
+.flags { display:grid; gap:10px; }
+.flags li { list-style:none; background:var(--accent-soft); border:1px solid var(--accent); border-radius:12px; padding:12px 16px; font-size:14px; }
+.flags { padding:0; }
+.tbl { overflow-x:auto; border:1px solid var(--line); border-radius:16px; }
+table { border-collapse:collapse; width:100%; font-size:13px; min-width:640px; }
+th,td { padding:9px 12px; text-align:left; vertical-align:top; }
+thead th { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--line); }
+tbody tr + tr td { border-top:1px solid var(--line); }
+.filters { display:flex; flex-wrap:wrap; gap:6px; position:sticky; top:0; z-index:5; background:var(--bg); padding-block:10px; border-bottom:1px solid var(--line); }
+.chip { font:inherit; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:99px; padding:6px 14px; cursor:pointer; }
+.chip:hover { background:var(--accent-soft); }
+.chip[aria-pressed="true"] { background:var(--head); color:var(--head-ink); border-color:var(--head); font-weight:600; }
+.chip:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.ads { display:grid; gap:20px; }
+.ad { border:1px solid var(--line); border-bottom:4px solid var(--accent); border-radius:16px; padding:clamp(16px,3vw,24px); display:grid; gap:14px; scroll-margin-top:70px; }
+.ad[hidden] { display:none; }
+.ad-head { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:flex-start; }
+.ad-head h3 { font-size:19px; }
+.tags { display:flex; gap:6px; flex-wrap:wrap; }
+.tag { font-size:11px; font-weight:600; letter-spacing:.04em; border-radius:99px; padding:3px 10px; background:var(--panel); }
+.tag.on { background:#DCFCE7; color:#14532D; } .tag.off { background:#FEE2E2; color:#991B1B; }
+.flag { background:var(--accent-soft); border-radius:10px; padding:8px 12px; font-size:13px; }
+.ad-grid { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:24px; align-items:start; }
+@media (max-width:820px) { .ad-grid { grid-template-columns:1fr; } }
+.mock { border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 1px 3px rgba(20,20,20,.06); }
+.mock-top { display:flex; gap:10px; align-items:center; padding:12px 14px 6px; }
+.mock-top b { display:block; font-size:14px; line-height:1.2; }
+.mock-top small { color:var(--muted); font-size:12px; }
+.av { width:36px; height:36px; border-radius:50%; background:var(--head); color:var(--accent); display:grid; place-items:center; font-size:11px; font-weight:700; flex:0 0 auto; }
+.mock-body { padding:4px 14px 12px; font-size:13px; line-height:1.45; max-height:9.2em; overflow:auto; }
+.strip { display:flex; gap:8px; overflow-x:auto; padding:0 14px 14px; scroll-snap-type:x mandatory; }
+.strip figure { flex:0 0 72%; scroll-snap-align:start; }
+.single figure { margin:0; }
+figure { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--img); }
+figure img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; }
+figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; background:var(--panel); font-size:12px; }
+figcaption span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+figcaption b { font-size:11px; background:#E4E6EB; border-radius:6px; padding:4px 8px; white-space:nowrap; }
+.meta { display:grid; grid-template-columns:110px 1fr; gap:8px 12px; font-size:13px; }
+.meta dt { color:var(--muted); font-weight:600; font-size:12px; }
+.meta dd { margin:0; }
+.meta ul { padding-left:16px; }
+.note { font-size:13px; color:var(--muted); max-width:72ch; }
+footer { font-size:12px; color:var(--muted); }
+
+.chart { border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; gap:8px; }
+.chart svg { width:100%; height:auto; display:block; }
+.chart .ax { fill:var(--muted); font-size:11px; font-family:var(--f); }
+.legend { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12px; color:var(--muted); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:6px; }
+.hb { display:grid; grid-template-columns:200px 1fr 120px; gap:10px; align-items:center; font-size:13px; }
+.hb-t { height:12px; background:var(--panel); border-radius:4px; position:relative; }
+.hb-t b { position:absolute; inset:0 auto 0 0; background:var(--head); border-radius:0 4px 4px 0; }
+.hb-v { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+.hbars { display:grid; gap:7px; }
+.tbl td.r, .tbl th.r { text-align:right; font-variant-numeric:tabular-nums; }
+.tbl td.name { white-space:normal; min-width:220px; }
+.tbl tr.tot td { font-weight:700; border-top:2px solid var(--ink); }
+.tag2 { font-size:11px; font-weight:600; border-radius:99px; padding:2px 8px; background:var(--panel); white-space:nowrap; }
+.tag2.on { background:#DCFCE7; color:#14532D; } .tag2.off { background:#FEE2E2; color:#991B1B; }
+.read { border-left:4px solid var(--accent); background:var(--panel); border-radius:10px; padding:12px 16px; font-size:14px; }
+.read ul { margin:6px 0 0; padding-left:18px; display:grid; gap:4px; }
+.prog { border:1px solid var(--line); border-bottom:4px solid var(--accent); border-radius:16px; padding:clamp(16px,3vw,24px); display:grid; gap:16px; }
+.prog h3 { font-size:20px; margin:0; }
+.twocol { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; align-items:start; }
+.twocol h4 { margin:0 0 8px; font-size:14px; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
+.kv div { background:var(--panel); border-radius:10px; padding:8px 10px; display:grid; }
+.kv b { font-size:17px; font-variant-numeric:tabular-nums; } .kv span { font-size:11px; color:var(--muted); }
+.terms { margin:0; padding-left:18px; font-size:13px; display:grid; gap:3px; }
+@media (max-width:600px) { .hb { grid-template-columns:110px 1fr 90px; } }
+.tbl table { min-width:0; } .tbl td, .tbl th { white-space:normal; }
+.donuts { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+.donut { margin:0; border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; gap:10px; }
+.donut figcaption { font-weight:600; font-size:15px; }
+.donut-in { display:grid; grid-template-columns:160px 1fr; gap:16px; align-items:center; }
+.donut svg { width:160px; height:160px; }
+.donut ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:13px; }
+.donut li { display:grid; grid-template-columns:14px 1fr auto; gap:2px 8px; align-items:center; }
+.donut li i { width:12px; height:12px; border-radius:3px; }
+.donut li b { font-variant-numeric:tabular-nums; }
+.donut li small { grid-column:2 / 4; color:var(--muted); font-size:12px; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+.gcard { border:1px solid var(--line); border-radius:14px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; background:#fff; }
+.gcard img, .gcard .noimg { width:100%; aspect-ratio:1/1; object-fit:cover; background:var(--img); display:block; }
+.gbody { padding:10px 12px; display:grid; gap:4px; font-size:13px; align-content:start; }
+.gbody small { font-size:11px; line-height:1.3; }
+.gk { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); margin-top:4px; }
+.gk b { color:var(--ink); }
+@media (max-width:600px) { .donut-in { grid-template-columns:1fr; justify-items:center; } }
+.prog .tbl table { font-size:12px; } .prog .tbl td, .prog .tbl th { padding:7px 8px; }
+
+
+:root{--color-fg:#141414;--color-fg-muted:#63635E;--color-bg:#FFFFFF;--color-panel:#F7F7F5;--color-border-line:#E6E6E1;--color-ok:#2E9E6B;--color-warn:#FFC000;--color-bad:#D64545;
+--font-anthropic-sans:"Poppins","Segoe UI",Helvetica,Arial,sans-serif;--font-anthropic-serif:"Poppins","Segoe UI",Helvetica,Arial,sans-serif;
+--cds-font-size-caption:12.5px;--cds-font-size-body:15px;--cds-font-size-heading:21px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:40px;--cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:20px;--cds-radius:14px;
+--cds-chart-muted:#BDBDB8;--cds-chart-grid:#EEEEEA;--cds-chart-axis:#D6D6D2;--cds-chart-reference:#141414;--cds-text-secondary:#63635E;
+--cds-surface-popover:#FFFFFF;--cds-border:#E6E6E1;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.12);}
+.su .su-card .big{font-weight:700}
+
+
+.su { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 980px; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.su h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.su h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.su h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.su p, .su li { line-height: 1.55; max-width: 68ch; margin: 0; }
+.su-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; text-transform: uppercase; }
+.su-lede { font-size: var(--cds-font-size-body); }
+.su-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.su-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.su-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.su-card .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su-card .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+.su-card .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.su-card.is-bad { border-color: var(--color-bad); }
+.su-card.is-ok { border-color: var(--color-ok); }
+.su-verdict { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-left: 1.1em; margin: 0; }
+.su-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.su-chart { position: relative; min-height: 260px; width: 100%; }
+.su-chart.short { min-height: 150px; }
+.su-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.su-chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.su-chart .axis path, .su-chart .axis line { stroke: var(--cds-chart-axis); }
+.su-chart .grid line { stroke: var(--cds-chart-grid); }
+.su-chart .lbl { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.su-chart .ref { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+.su-chart .reflbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.su-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 2; }
+.su-tip[hidden] { display: none; }
+.su-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.su-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+.su-tw { overflow-x: auto; min-width: 0; }
+.su-t { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.su-t th, .su-t td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.su-t th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.su-t th:first-child, .su-t td:first-child, .su-t th.l, .su-t td.l { text-align: left; }
+.su-t td.wrap { white-space: normal; min-width: 220px; }
+.su-t tr.grp td { border-top: 2px solid var(--color-border-line); }
+.su-recs { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-left: 1.2em; margin: 0; }
+.su-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su details summary { cursor: pointer; color: var(--color-fg); }
+.su details ul { display: flex; flex-direction: column; gap: 6px; padding-left: 1.2em; }
+
+
+.kv div b small{display:block;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <a class="back" href="../index.html">← Documentos UPB</a>
+  <div class="brand"><i></i>ADCOM <span style="color:#8A8A85;font-weight:400;letter-spacing:0">/</span> UPB VIRTUAL</div>
+  <h1>Programas separados en Meta: <span>¿cómo van?</span></h1>
+  <p>Los ocho programas que las notas del flow de diciembre pidieron separar de sus carruseles en Meta: anuncio activo y resultados antes y después del ajuste del 7 de diciembre. Corte del 10 de diciembre de 2026.</p>
+</header>
+<section class="sec" id="resumen"><div class="sec-head"><h2>Lo que muestran los primeros días</h2></div>
+<div class="read"><ul>
+<li><b>Ciencia de Datos</b> pasó de $5.306 a $17.706 por día y de 2,0 a 10,0 visitas a la landing por día. Dentro del carrusel de Informática compartía presupuesto con Gerencia TI y Seguridad Informática.</li>
+<li><b>Tecnología Educativa</b> casi no se mostraba dentro del carrusel de Educación: $100 y 2 impresiones en 4 días. Ya sola tuvo 2.080 impresiones y 23 clics en 3 días.</li>
+<li>En el núcleo Ambiental, Energías Renovables es la que mejor responde. Gestión de la Sostenibilidad y Maestría en Sostenibilidad tienen muy pocos clics y casi ninguna visita a la landing: hay que revisar las piezas o la página.</li>
+<li>Meta aún no registra leads de estas landings (el píxel no marca la página de gracias), por eso el informe usa clics y visitas a la landing.</li>
+</ul></div>
+<div class="tbl"><table><thead><tr><th>Programa</th><th>Grupo</th><th class="r">Inversión/día antes</th><th class="r">después</th><th class="r">Clics/día antes</th><th class="r">después</th><th class="r">Visitas/día antes</th><th class="r">después</th><th class="r">Costo por visita</th></tr></thead><tbody><tr><td class="name">Maestría en Ciencia de Datos</td><td>Separados en diciembre</td><td class="r">$5.306</td><td class="r">$17.706</td><td class="r">5,8</td><td class="r">26,0</td><td class="r">2,0</td><td class="r">10,0</td><td class="r">$1.771</td></tr><tr><td class="name">Licenciatura en Tecnología Educativa</td><td>Separados en diciembre</td><td class="r">$25</td><td class="r">$7.390</td><td class="r">0,0</td><td class="r">7,7</td><td class="r">0,0</td><td class="r">1,0</td><td class="r">$7.390</td></tr><tr><td class="name">Especialización en Preservación y Conservación de los Recursos Naturales</td><td>Núcleo Ambiental</td><td class="r">$4.693</td><td class="r">$4.614</td><td class="r">4,0</td><td class="r">2,7</td><td class="r">0,5</td><td class="r">0,7</td><td class="r">$6.922</td></tr><tr><td class="name">Especialización en Gestión de la Sostenibilidad</td><td>Núcleo Ambiental</td><td class="r">$4.309</td><td class="r">$4.290</td><td class="r">1,0</td><td class="r">1,0</td><td class="r">0,0</td><td class="r">0,0</td><td class="r">—</td></tr><tr><td class="name">Maestría en Sostenibilidad</td><td>Núcleo Ambiental</td><td class="r">$4.380</td><td class="r">$8.119</td><td class="r">1,8</td><td class="r">2,3</td><td class="r">0,0</td><td class="r">0,3</td><td class="r">$24.357</td></tr><tr><td class="name">Maestría en Energías Renovables para la Transición Energética</td><td>Núcleo Ambiental</td><td class="r">$4.207</td><td class="r">$7.398</td><td class="r">4,2</td><td class="r">8,7</td><td class="r">2,2</td><td class="r">5,3</td><td class="r">$1.387</td></tr><tr><td class="name">Maestría en Diseño</td><td>Núcleo Marketing y Diseño</td><td class="r">$11.046</td><td class="r">$10.426</td><td class="r">23,8</td><td class="r">16,0</td><td class="r">9,8</td><td class="r">7,3</td><td class="r">$1.422</td></tr><tr><td class="name">Maestría en Marketing Digital</td><td>Núcleo Marketing y Diseño</td><td class="r">$29.248</td><td class="r">$7.910</td><td class="r">19,5</td><td class="r">6,3</td><td class="r">12,2</td><td class="r">4,0</td><td class="r">$1.978</td></tr></tbody></table></div>
+<p class="note">Son solo 3 días después del ajuste; Meta tarda alrededor de una semana en estabilizar la entrega tras un cambio.</p>
+</section>
+<section class="sec" id="separados-en-diciembre"><div class="sec-head"><h2>Separados en diciembre</h2><p class="note">Notas del flow: «Separar del carrusel de Postgrados en Informática la Maestría en Ciencia de Datos» y «Separar del carrusel de Pregrados en Educación la Licenciatura en Tecnología Educativa y abrir anuncio individual en Meta». Se separaron el 7 de diciembre. El «antes» es el anuncio del programa dentro de su carrusel.</p></div><div class="ads">
+<article class="ad" id="c120255089260480332">
+  <header class="ad-head"><div><span class="lbl">Maestría · Informática</span><h3>Maestría en Ciencia de Datos</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">📈 ¡Conviértete en experto en Ciencia de Datos!<br>¿Quieres liderar con datos las decisiones estratégicas de cualquier empresa? Nuestra Maestría virtual en Ciencia de Datos es un programa alineado a estándares globales.<br>Aprende IA, machine learning y big data con enfoque práctico<br>Amplía tu perfil profesional en industrias de alto impacto<br>Accede a herramientas en la nube y formación con expertos<br>🎓 Estudia respaldado por una Universidad líder en el país. Inscríbete ahora y lleva tu carrera al siguiente nivel.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/132840ff4149338f884b048a76dd2ed7.jpg" alt="Tarjeta 1 de Maestría en Ciencia de Datos"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/f26dcf9fa8be3891ad03ff38e877f4bd.jpg" alt="Tarjeta 2 de Maestría en Ciencia de Datos"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/3d0ceb7d2d8edfc85cefa79d4806f838.jpg" alt="Tarjeta 3 de Maestría en Ciencia de Datos"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/d314c75cb0ff7c7ee14d304554d5be44.jpg" alt="Tarjeta 4 de Maestría en Ciencia de Datos"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$17.706 <small style="color:#63635E">+234 %</small></b><span>Inversión/día · antes $5.306</span></div><div><b>983 <small style="color:#14532D">+279 %</small></b><span>Impresiones/día · antes 260</span></div><div><b>26,0 <small style="color:#14532D">+352 %</small></b><span>Clics al enlace/día · antes 5,8</span></div><div><b>2,6 % <small style="color:#14532D">+19 %</small></b><span>CTR al enlace · antes 2,2 %</span></div><div><b>$681 <small style="color:#14532D">−26 %</small></b><span>Costo por clic · antes $923</span></div><div><b>10,0 <small style="color:#14532D">+400 %</small></b><span>Visitas a la landing/día · antes 2,0</span></div><div><b>$1.771 <small style="color:#14532D">−33 %</small></b><span>Costo por visita · antes $2.653</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días), anuncio de Ciencia de Datos dentro del carrusel 1.7 Posgrados en Sistemas e Informática. Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.11 CienciaDatos_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - Maestria Ciencia Datos - 07-12</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/maestria-ciencia-datos-virtual" target="_blank" rel="noopener">upb.edu.co/maestria-ciencia-datos-virtual</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/570cdecbeabaac346bde3292b1ed3847.jpg" alt="Versión vertical de Maestría en Ciencia de Datos para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<article class="ad" id="c120236496990660332">
+  <header class="ad-head"><div><span class="lbl">Pregrado · Educación</span><h3>Licenciatura en Tecnología Educativa</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">Adáptate a distintos contextos en la industria EdTech para cerrar brechas entre la tecnología de vanguardia y la pedagogía</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/abc8fd99cce2f70808d9d35e209f9659.jpg" alt="Tarjeta 1 de Licenciatura en Tecnología Educativa"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/71669b10a138a7e0c42d562f1e5be876.jpg" alt="Tarjeta 2 de Licenciatura en Tecnología Educativa"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/943e7ea03e182fe528d90d74342bd980.jpg" alt="Tarjeta 3 de Licenciatura en Tecnología Educativa"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/26cf8bf7212396c43fc0e9ff99d21eca.jpg" alt="Tarjeta 4 de Licenciatura en Tecnología Educativa"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$7.390</b><span>Inversión/día · antes $25</span></div><div><b>693</b><span>Impresiones/día · antes 0</span></div><div><b>7,7</b><span>Clics al enlace/día · antes 0,0</span></div><div><b>1,1 %</b><span>CTR al enlace · antes 0,0 %</span></div><div><b>$964</b><span>Costo por clic · antes —</span></div><div><b>1,0</b><span>Visitas a la landing/día · antes 0,0</span></div><div><b>$7.390</b><span>Costo por visita · antes —</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días), anuncio de Lic. Tecnología Educativa dentro del carrusel 2.1 Pregrados en Educación. Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>3.1 Licenciatura_TecnologiaEdu_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - Licenciatura en tecnologia educativa - 07-12</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/licenciatura-tecnologia-educativa-virtual" target="_blank" rel="noopener">upb.edu.co/licenciatura-tecnologia-educativa-virtual</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/fc619b22a853e3a8c3749f21628564fd.jpg" alt="Versión vertical de Licenciatura en Tecnología Educativa para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+</div></section>
+<section class="sec" id="núcleo-ambiental"><div class="sec-head"><h2>Núcleo Ambiental</h2><p class="note">Nota del flow: «Separar el carrusel de Meta del núcleo de Ambiental en anuncios individuales». Ya estaban separados desde octubre; el 7 de diciembre solo cambió el presupuesto diario al del flow.</p></div><div class="ads">
+<article class="ad" id="c120213974753000332">
+  <header class="ad-head"><div><span class="lbl">Especialización · Ambiental</span><h3>Especialización en Preservación y Conservación de los Recursos Naturales</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">¡Conéctate con el conocimiento y experimenta nuevas formas de aprendizajes desde la virtualidad! Estudia 100% online en la UPB, universidad en el top 5 de las mejores universidades en Colombia y 1ra Universidad privada en Antioquia en el área de las ingenierías.<br>¡Inscríbete ya! y conoce nuestros postgrados virtuales.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/c66a5c24ce296c4724e08c4e835c32b4.jpg" alt="Tarjeta 1 de Especialización en Preservación y Conservación de los Recursos Naturales"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/19fd2fef896ad4e250a985f2fb2bd506.jpg" alt="Tarjeta 2 de Especialización en Preservación y Conservación de los Recursos Naturales"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/79896e76d33a9289a7a6ae3216bf28ed.jpg" alt="Tarjeta 3 de Especialización en Preservación y Conservación de los Recursos Naturales"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/e06aa0abe804c3a615f8cc988baa8627.jpg" alt="Tarjeta 4 de Especialización en Preservación y Conservación de los Recursos Naturales"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$4.614 <small style="color:#63635E">−2 %</small></b><span>Inversión/día · antes $4.693</span></div><div><b>437 <small style="color:#14532D">+16 %</small></b><span>Impresiones/día · antes 378</span></div><div><b>2,7 <small style="color:#991B1B">−33 %</small></b><span>Clics al enlace/día · antes 4,0</span></div><div><b>0,6 % <small style="color:#991B1B">−42 %</small></b><span>CTR al enlace · antes 1,1 %</span></div><div><b>$1.730 <small style="color:#991B1B">+47 %</small></b><span>Costo por clic · antes $1.173</span></div><div><b>0,7 <small style="color:#14532D">+33 %</small></b><span>Visitas a la landing/día · antes 0,5</span></div><div><b>$6.922 <small style="color:#14532D">−26 %</small></b><span>Costo por visita · antes $9.386</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.5. PreservaciónRecursosNaturales_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - E.PCRecursos - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/especializacion-en-preservacion-conservacion-recursos-naturales" target="_blank" rel="noopener">upb.edu.co/especializacion-en-preservacion-conservacion-recursos-naturales</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/2cf03ff05aedceaa02624e1ecafc15f5.jpg" alt="Versión vertical de Especialización en Preservación y Conservación de los Recursos Naturales para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<article class="ad" id="c120253960833240332">
+  <header class="ad-head"><div><span class="lbl">Especialización · Ambiental</span><h3>Especialización en Gestión de la Sostenibilidad</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 3 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">¡Conéctate con el conocimiento y experimenta nuevas formas de aprendizajes desde la virtualidad! Estudia 100% online en la UPB, universidad en el top 5 de las mejores universidades en Colombia y 1ra Universidad privada en Antioquia en el área de las ingenierías.<br>¡Inscríbete ya! y conoce nuestros postgrados virtuales.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/28f3d47c8a90694c1cf548f25c50000e.jpg" alt="Tarjeta 1 de Especialización en Gestión de la Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/f8d42002added9f89141664089672292.jpg" alt="Tarjeta 2 de Especialización en Gestión de la Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/75748f1c71fd1ec7bc2485399d2c1d17.jpg" alt="Tarjeta 3 de Especialización en Gestión de la Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$4.290 <small style="color:#63635E">−0 %</small></b><span>Inversión/día · antes $4.309</span></div><div><b>343 <small style="color:#14532D">+31 %</small></b><span>Impresiones/día · antes 262</span></div><div><b>1,0 <small style="color:#14532D">+0 %</small></b><span>Clics al enlace/día · antes 1,0</span></div><div><b>0,3 % <small style="color:#991B1B">−24 %</small></b><span>CTR al enlace · antes 0,4 %</span></div><div><b>$4.290 <small style="color:#14532D">−0 %</small></b><span>Costo por clic · antes $4.309</span></div><div><b>0,0</b><span>Visitas a la landing/día · antes 0,0</span></div><div><b>—</b><span>Costo por visita · antes —</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.6 Especializacion en gestion de la sostenibilidad_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - E.GSostenibilidad - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/especializacion-en-gestion-de-la-sostenibilidad" target="_blank" rel="noopener">upb.edu.co/especializacion-en-gestion-de-la-sostenibilidad</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/da593772824493cde10bcf2f54dfd390.jpg" alt="Versión vertical de Especialización en Gestión de la Sostenibilidad para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<article class="ad" id="c120253960879680332">
+  <header class="ad-head"><div><span class="lbl">Maestría · Ambiental</span><h3>Maestría en Sostenibilidad</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">¡Conéctate con el conocimiento y experimenta nuevas formas de aprendizajes desde la virtualidad! Estudia 100% online en la UPB, universidad en el top 5 de las mejores universidades en Colombia y 1ra Universidad privada en Antioquia en el área de las ingenierías.<br>¡Inscríbete ya! y conoce nuestros postgrados virtuales.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/e26fa95db4ed89f775efc8cb4c6ba9a8.jpg" alt="Tarjeta 1 de Maestría en Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/cc0033e695c133c92a837c6b7b2c1b5e.jpg" alt="Tarjeta 2 de Maestría en Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/f2d831c8264d5420bacdb16cd031303c.jpg" alt="Tarjeta 3 de Maestría en Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/13ae096c1ae72fe8249cbf26e6f5b9d1.jpg" alt="Tarjeta 4 de Maestría en Sostenibilidad"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$8.119 <small style="color:#63635E">+85 %</small></b><span>Inversión/día · antes $4.380</span></div><div><b>544 <small style="color:#14532D">+112 %</small></b><span>Impresiones/día · antes 257</span></div><div><b>2,3 <small style="color:#14532D">+33 %</small></b><span>Clics al enlace/día · antes 1,8</span></div><div><b>0,4 % <small style="color:#991B1B">−37 %</small></b><span>CTR al enlace · antes 0,7 %</span></div><div><b>$3.480 <small style="color:#991B1B">+39 %</small></b><span>Costo por clic · antes $2.503</span></div><div><b>0,3</b><span>Visitas a la landing/día · antes 0,0</span></div><div><b>$24.357</b><span>Costo por visita · antes —</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.7 Maestria de la sostenibilidad_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - MSostenibilidad - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/maestria-en-sostenibilidad" target="_blank" rel="noopener">upb.edu.co/maestria-en-sostenibilidad</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/8931c3a4030fd377ccf5414bb66501d9.jpg" alt="Versión vertical de Maestría en Sostenibilidad para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<article class="ad" id="c120253960941410332">
+  <header class="ad-head"><div><span class="lbl">Maestría · Ambiental</span><h3>Maestría en Energías Renovables para la Transición Energética</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">🌱 ¡Sé protagonista en la revolución de las energías renovables!<br>¿Quieres liderar el cambio hacia un mundo más sostenible? Esta maestría te prepara para retos globales.<br>Gestiona y lidera proyectos de energías renovables con impacto real<br>Aprende sobre tecnologías, regulación y mercados energéticos en un contexto local, nacional e internacional<br>Amplía tus oportunidades laborales en el sector público y privado<br>💡Estudia 100% virtual. Haz clic y empieza a liderar la transición energética.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/ea1b8601d1b01bdcd67da5d58299fe71.jpg" alt="Tarjeta 1 de Maestría en Energías Renovables para la Transición Energética"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/512b64f5c64b5326e47ffe5d3ec309ff.jpg" alt="Tarjeta 2 de Maestría en Energías Renovables para la Transición Energética"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/46b833e720cd2edee9c013c0e832fe6c.jpg" alt="Tarjeta 3 de Maestría en Energías Renovables para la Transición Energética"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/22902046727437e87cbe2143f56ed163.jpg" alt="Tarjeta 4 de Maestría en Energías Renovables para la Transición Energética"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$7.398 <small style="color:#63635E">+76 %</small></b><span>Inversión/día · antes $4.207</span></div><div><b>564 <small style="color:#14532D">+96 %</small></b><span>Impresiones/día · antes 288</span></div><div><b>8,7 <small style="color:#14532D">+104 %</small></b><span>Clics al enlace/día · antes 4,2</span></div><div><b>1,5 % <small style="color:#14532D">+4 %</small></b><span>CTR al enlace · antes 1,5 %</span></div><div><b>$854 <small style="color:#14532D">−14 %</small></b><span>Costo por clic · antes $990</span></div><div><b>5,3 <small style="color:#14532D">+137 %</small></b><span>Visitas a la landing/día · antes 2,2</span></div><div><b>$1.387 <small style="color:#14532D">−26 %</small></b><span>Costo por visita · antes $1.870</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.8 Maestria energias renovables para la transicion energetica_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel - MERTransición Energética - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/maestria-energias-renovables-transicion-energetica-virtual" target="_blank" rel="noopener">upb.edu.co/maestria-energias-renovables-transicion-energetica-virtual</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/2850a0788e44c5f66d929191420a1767.jpg" alt="Versión vertical de Maestría en Energías Renovables para la Transición Energética para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+</div></section>
+<section class="sec" id="núcleo-marketing-y-diseño"><div class="sec-head"><h2>Núcleo Marketing y Diseño</h2><p class="note">Nota del flow: «Separar el carrusel de Meta del núcleo de Marketing y Diseño en anuncios individuales». Ya estaban separados desde noviembre; el 7 de diciembre solo cambió el presupuesto diario al del flow.</p></div><div class="ads">
+<article class="ad" id="c120219736168600332">
+  <header class="ad-head"><div><span class="lbl">Maestría · Marketing y Diseño</span><h3>Maestría en Diseño</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">🎨 ¡Lidera el cambio a través del diseño!<br>¿Quieres usar el diseño para transformar el mundo? Estudia la Maestría virtual en Diseño.<br>Diseña proyectos innovadores que respondan a los desafíos actuales<br>Profundiza en metodologías de diseño contemporáneo<br>Amplia tu perfil profesional con una mirada interdisciplinaria y global<br>👩‍💻 Estudia 100% virtual y transforma el mundo desde el diseño. Descubre más aquí.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/21e608589705f5d5bf32e2d0aa55585e.jpg" alt="Tarjeta 1 de Maestría en Diseño"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/6c15c0384a5c64657f1c8b5306394ee9.jpg" alt="Tarjeta 2 de Maestría en Diseño"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/0b7a02cd9c3f185c18fb0eed9d656888.jpg" alt="Tarjeta 3 de Maestría en Diseño"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/af9a0a026e3a0c28af2f3f1858e42f65.jpg" alt="Tarjeta 4 de Maestría en Diseño"><figcaption><span>¡Inscríbete ahora!</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$10.426 <small style="color:#63635E">−6 %</small></b><span>Inversión/día · antes $11.046</span></div><div><b>670 <small style="color:#14532D">+28 %</small></b><span>Impresiones/día · antes 522</span></div><div><b>16,0 <small style="color:#991B1B">−33 %</small></b><span>Clics al enlace/día · antes 23,8</span></div><div><b>2,4 % <small style="color:#991B1B">−47 %</small></b><span>CTR al enlace · antes 4,5 %</span></div><div><b>$652 <small style="color:#991B1B">+40 %</small></b><span>Costo por clic · antes $465</span></div><div><b>7,3 <small style="color:#991B1B">−25 %</small></b><span>Visitas a la landing/día · antes 9,8</span></div><div><b>$1.422 <small style="color:#991B1B">+25 %</small></b><span>Costo por visita · antes $1.133</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.9 Diseño_Carrusel_Meta_UPB Virtual</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel -  Maestria_Diseño - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/maestria-diseno-virtual" target="_blank" rel="noopener">upb.edu.co/maestria-diseno-virtual</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/ee2121e0a322a63bddf1e311a512752c.jpg" alt="Versión vertical de Maestría en Diseño para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<article class="ad" id="c120254866291280332">
+  <header class="ad-head"><div><span class="lbl">Maestría · Marketing y Diseño</span><h3>Maestría en Marketing Digital</h3></div>
+    <div class="tags"><span class="tag">Carrusel · 4 tarjetas</span><span class="tag on">Activo</span></div></header>
+  <div class="ad-grid">
+    <div class="mock">
+      <div class="mock-top"><span class="av">UPB</span><div><b>UPB Virtual</b><small>Publicidad</small></div></div>
+      <p class="mock-body">🚀 ¿Listo para ser un experto en Marketing Digital?<br>Conviértete en ese profesional que lidera estrategias digitales de principio a fin.<br>Aprende sobre SEO, SEM, pauta digital, inteligencia artificial y más<br>Desempéñate en los roles más demandados del mercado<br>Diseña y ejecuta estrategias de marketing digital con gran impacto<br>🎯 Estudia 100% virtual y a tu ritmo. Haz clic y conoce el programa que transformará tu carrera.</p>
+      <div class="strip"><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/5490512bc45ba96b701e130c0eb7018c.jpg" alt="Tarjeta 1 de Maestría en Marketing Digital"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/8361d3803703bfe3a17251abba87d75d.jpg" alt="Tarjeta 2 de Maestría en Marketing Digital"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/8e3f42d3d464df91285d82120908dac9.jpg" alt="Tarjeta 3 de Maestría en Marketing Digital"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure><figure><img loading="lazy" src="../assets/img/separacion-meta-dic/f930fce5f73e39d9d581d3224c3e64bc.jpg" alt="Tarjeta 4 de Maestría en Marketing Digital"><figcaption><span>upb.edu.co</span><b>Registrarte</b></figcaption></figure></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="kv"><div><b>$7.910 <small style="color:#63635E">−73 %</small></b><span>Inversión/día · antes $29.248</span></div><div><b>427 <small style="color:#991B1B">−76 %</small></b><span>Impresiones/día · antes 1.790</span></div><div><b>6,3 <small style="color:#991B1B">−68 %</small></b><span>Clics al enlace/día · antes 19,5</span></div><div><b>1,5 % <small style="color:#14532D">+36 %</small></b><span>CTR al enlace · antes 1,1 %</span></div><div><b>$1.249 <small style="color:#14532D">−17 %</small></b><span>Costo por clic · antes $1.500</span></div><div><b>4,0 <small style="color:#991B1B">−67 %</small></b><span>Visitas a la landing/día · antes 12,2</span></div><div><b>$1.978 <small style="color:#14532D">−17 %</small></b><span>Costo por visita · antes $2.388</span></div></div>
+      <p class="note">Después = 7 a 9 de diciembre (3 días). Antes = 3 a 6 de diciembre (4 días). Promedios por día.</p>
+      <dl class="meta">
+        <dt>Campaña</dt><dd><code>1.9.10 MarketingDigital_Carrusel_Meta_UPB Virtual - Nivelación 24-11</code></dd>
+        <dt>Anuncio</dt><dd><code>Carrusel -  Maestria Marketing Digital - 08-10</code></dd>
+        <dt>Landing</dt><dd><a href="https://upb.edu.co/maestria-marketing-digital-virtual" target="_blank" rel="noopener">upb.edu.co/maestria-marketing-digital-virtual</a> · <code>utm_source=Pauta&amp;utm_medium=MetaAds</code></dd>
+        <dt>Historias y reels</dt><dd><div style="display:flex;gap:8px;flex-wrap:wrap"><img loading="lazy" src="../assets/img/separacion-meta-dic/8b7f246184a832bc93f9cc2378dd430c.jpg" alt="Versión vertical de Maestría en Marketing Digital para historias y reels" style="width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+</div></section>
+<footer>Fuentes: Meta Marketing API (402450040363124), campañas activas de los ocho programas y anuncios de Ciencia de Datos y Tecnología Educativa en los carruseles 1.7 y 2.1 · notas generales del flow de diciembre 2026 (Presupuestos VOOK_ADCOM_UPB_1 2027_DICIEMBRE). ADCOM.</footer>
+</main>
+</body>
+</html>
